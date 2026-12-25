@@ -1,0 +1,137 @@
+[
+  {
+    "id": "q1",
+    "subjectId": "os",
+    "topic": "Deadlocks",
+    "difficulty": "foundational",
+    "question": "Which condition is broken when an operating system requires processes to acquire locks in a strictly increasing global ID order?",
+    "options": [
+      "Mutual Exclusion",
+      "Hold and Wait",
+      "No Preemption",
+      "Circular Wait"
+    ],
+    "correctIndex": 3,
+    "explanation": "A strict global ordering ensures no cycle can ever form in the resource-allocation graph, breaking Circular Wait."
+  },
+  {
+    "id": "q2",
+    "subjectId": "os",
+    "topic": "CPU Scheduling",
+    "difficulty": "intermediate",
+    "question": "Which scheduling algorithm yields the provably minimum average waiting time for a given set of processes arriving together?",
+    "options": [
+      "First-Come First-Served",
+      "Shortest Job First",
+      "Round Robin",
+      "Priority Aging"
+    ],
+    "correctIndex": 1,
+    "explanation": "Shortest Job First (SJF) executes shorter bursts first, minimizing cumulative waiting time for subsequent jobs."
+  },
+  {
+    "id": "q3",
+    "subjectId": "os",
+    "topic": "Memory",
+    "difficulty": "exam",
+    "question": "Thrashing occurs primarily when a system spends more time:",
+    "options": [
+      "Executing user-space interrupts",
+      "Swapping pages between RAM and disk",
+      "Evaluating branch predictions",
+      "Flushing CPU L1 instruction cache"
+    ],
+    "correctIndex": 1,
+    "explanation": "When the sum of active working sets exceeds available physical frames, constant page faults cause severe swapping (thrashing)."
+  },
+  {
+    "id": "q4",
+    "subjectId": "dbms",
+    "topic": "Normalization",
+    "difficulty": "intermediate",
+    "question": "A table is in 3NF but fails BCNF when a non-trivial functional dependency X -> Y has:",
+    "options": [
+      "X as a superkey and Y non-prime",
+      "X not a superkey and Y a prime attribute",
+      "Both X and Y composite keys",
+      "A transitive dependency on a foreign key"
+    ],
+    "correctIndex": 1,
+    "explanation": "3NF allows non-superkey determinants if the dependent attribute Y is prime (belongs to a candidate key); BCNF forbids that."
+  },
+  {
+    "id": "q5",
+    "subjectId": "dbms",
+    "topic": "Transactions",
+    "difficulty": "foundational",
+    "question": "Which ACID property guarantees that committed changes survive a sudden power failure?",
+    "options": [
+      "Atomicity",
+      "Consistency",
+      "Isolation",
+      "Durability"
+    ],
+    "correctIndex": 3,
+    "explanation": "Durability ensures committed transactions are persisted (typically via write-ahead logging) despite crashes."
+  },
+  {
+    "id": "q6",
+    "subjectId": "dsa",
+    "topic": "Trees & Graphs",
+    "difficulty": "foundational",
+    "question": "What is the worst-case time complexity of searching for a key in a balanced AVL tree with n nodes?",
+    "options": [
+      "O(1)",
+      "O(log n)",
+      "O(n)",
+      "O(n log n)"
+    ],
+    "correctIndex": 1,
+    "explanation": "AVL trees maintain a strict height balance factor in {-1, 0, 1}, bounding tree height to O(log n)."
+  },
+  {
+    "id": "q7",
+    "subjectId": "dsa",
+    "topic": "Trees & Graphs",
+    "difficulty": "exam",
+    "question": "Dijkstra's shortest-path algorithm can produce an incorrect result when the graph contains:",
+    "options": [
+      "Self-loops",
+      "Parallel edges",
+      "Negative edge weights",
+      "Disconnected components"
+    ],
+    "correctIndex": 2,
+    "explanation": "Dijkstra assumes path weights never decrease once finalized; negative edges violate that greedy invariant."
+  },
+  {
+    "id": "q8",
+    "subjectId": "cn",
+    "topic": "Transport Layer",
+    "difficulty": "intermediate",
+    "question": "During TCP congestion control, how does the congestion window (cwnd) grow in the Slow Start phase?",
+    "options": [
+      "Linearly by 1 MSS per RTT",
+      "Exponentially (doubling each RTT)",
+      "Logarithmically based on TTL",
+      "Stays constant until packet loss"
+    ],
+    "correctIndex": 1,
+    "explanation": "In Slow Start, cwnd increases by 1 MSS for each received ACK, effectively doubling every Round-Trip Time until ssthresh is reached."
+  },
+  {
+    "id": "q9",
+    "subjectId": "math",
+    "topic": "Linear Algebra",
+    "difficulty": "intermediate",
+    "question": "If a square matrix A has an eigenvalue equal to 0, then A must be:",
+    "options": [
+      "Orthogonal",
+      "Symmetric",
+      "Singular (non-invertible)",
+      "Identity"
+    ],
+    "correctIndex": 2,
+    "explanation": "Since det(A) equals the product of eigenvalues, λ = 0 implies det(A) = 0, so A is singular."
+  }
+]

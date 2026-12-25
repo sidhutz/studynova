@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.build-check/
+.env
+.env.*
+!**/.env.example
+*.dump

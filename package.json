@@ -1,0 +1,31 @@
+{
+  "name": "studynova-ai",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 127.0.0.1 --mode server",
+    "dev:demo": "vite --host 127.0.0.1 --mode demo --port 5173",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "typecheck": "tsc --noEmit --skipLibCheck --jsx react-jsx --module esnext --moduleResolution bundler --target es2022 main.tsx vite.config.ts",
+    "dev:local": "vite --host 127.0.0.1 --mode localdb",
+    "dev:server": "vite --host 127.0.0.1 --mode server"
+  },
+  "dependencies": {
+    "lucide-react": "^0.468.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "recharts": "^2.15.0",
+    "zustand": "^5.0.2"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.18",
+    "@types/react-dom": "^18.3.5",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^5.7.2",
+    "vite": "^6.0.5"
+  }
+}

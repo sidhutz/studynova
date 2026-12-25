@@ -1,0 +1,73 @@
+x-jobs: &jobs
+  DATABASE_URL: ${DATABASE_URL:?Set DATABASE_URL}
+  REDIS_URL: ${REDIS_URL:?Set REDIS_URL}
+x-content: &content
+  <<: *jobs
+  GEMINI_API_KEY: "${GEMINI_API_KEY:-}"
+  GEMINI_MODEL: "${GEMINI_MODEL:-}"
+  GEMINI_EMBED_MODEL: "${GEMINI_EMBED_MODEL:-}"
+  S3_ENDPOINT: "${S3_ENDPOINT:-}"
+  S3_BUCKET: "${S3_BUCKET:-}"
+  AWS_DEFAULT_REGION: "${AWS_DEFAULT_REGION:-}"
+  AWS_ACCESS_KEY_ID: "${AWS_ACCESS_KEY_ID:-}"
+  AWS_SECRET_ACCESS_KEY: "${AWS_SECRET_ACCESS_KEY:-}"
+x-runtime: &runtime
+  build: ./backend
+  depends_on:
+    migrate:
+      condition: service_completed_successfully
+    redis:
+      condition: service_healthy
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_DB: studynova
+      POSTGRES_USER: studynova
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+    volumes: [data:/var/lib/postgresql/data]
+    healthcheck:
+      test: [CMD, pg_isready, -U, studynova]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: [CMD, redis-cli, ping]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+  migrate:
+    build: ./backend
+    environment:
+      DATABASE_URL: ${DATABASE_URL:?Set DATABASE_URL}
+    command: alembic upgrade head
+    depends_on:
+      db:
+        condition: service_healthy
+  api:
+    <<: *runtime
+    environment:
+      <<: *content
+      WEB_ORIGIN: ${WEB_ORIGIN:?Set WEB_ORIGIN}
+      COOKIE_SECURE: "${COOKIE_SECURE:-true}"
+      GOOGLE_SIGN_IN_ENABLED: "${GOOGLE_SIGN_IN_ENABLED:-false}"
+      GOOGLE_CLIENT_ID: "${GOOGLE_CLIENT_ID:-}"
+      GOOGLE_CLIENT_SECRET: "${GOOGLE_CLIENT_SECRET:-}"
+      SMTP_HOST: "${SMTP_HOST:-}"
+      SMTP_USER: "${SMTP_USER:-}"
+      SMTP_PASSWORD: "${SMTP_PASSWORD:-}"
+      MAIL_FROM: "${MAIL_FROM:-}"
+    ports: ["127.0.0.1:8000:8000"]
+  worker:
+    <<: *runtime
+    environment: *content
+    mem_limit: 1g
+    command: celery -A app.workers.jobs:queue worker --concurrency=${WORKER_CONCURRENCY:-2}
+  beat:
+    <<: *runtime
+    environment: *jobs
+    command: celery -A app.workers.jobs:queue beat -s /tmp/beat
+volumes:
+  data: {}

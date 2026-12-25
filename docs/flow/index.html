@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>StudyNova | Follow a PDF</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080f21;color:#eef3ff;font:16px/1.5 system-ui}
+main{max-width:1060px;margin:auto;padding:18px}header,nav{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+header{justify-content:space-between}p{color:#bccce6}button,a{color:#91e9dc;font:inherit}
+button{cursor:pointer;border:1px solid #40527c;background:#192441;border-radius:10px;padding:8px 14px}
+button:hover,button:focus-visible{border-color:white}button[aria-pressed=true]{background:#76ebd3;color:#10213b}
+figure{position:relative;margin:0}img{display:block;width:100%;border-radius:16px}
+svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+figure button{position:absolute;width:24.15%;height:21.64%;background:transparent!important;border:2px solid transparent;border-radius:1.8vw;padding:0}
+figure button[aria-pressed=true]{border-color:#76ebd3;box-shadow:0 0 20px #76ebd344}
+article{background:#151f39;padding:18px;border-left:4px solid #76ebd3;border-radius:10px;margin:16px 0}
+h2{font-size:20px;margin:0}code{overflow-wrap:anywhere;color:#a7bbff}nav{margin-top:12px}
+</style>
+<main>
+<header><strong>StudyNova AI &nbsp; / &nbsp; Local data flow</strong><a href="../../README.md">README</a></header>
+<p>Select a box to inspect the handoff. This illustration uses no account or document data.</p>
+<figure>
+<img src="overview.png" alt="PDF upload, validation, extraction, storage, quiz creation and grading">
+<svg viewBox="0 0 1060 610" aria-hidden="true"><path fill="none" stroke="#76ebd3" stroke-width="3"/><circle r="9" fill="white" stroke="#76ebd3" stroke-width="4"/></svg>
+</figure>
+<nav><button id="prev">Previous</button><button id="play">Play</button><button id="next">Next</button></nav>
+<article aria-live="polite"><h2></h2><code></code><p></p><a id="source">Inspect source</a></article>
+</main>
+<script>
+const steps=[
+[40,130,'Upload PDF','M296 196H402','POST /api/v1/documents?name=course.pdf','The browser sends PDF bytes through the Vite proxy. The API uses the current workspace.','api.ts'],
+[402,130,'Check file','M658 196H764','PDF bytes + filename','The local API checks size and PDF markers. An identical upload can reuse a stored record.','backend/app/services/pdf_study.py'],
+[764,130,'Extract pages','M892 262V347','Page numbers + text + optional JPEG previews','A short-lived Python process extracts searchable text. The API ranks passages and prepares the revision sheet.','backend/app/services/pdf_reader.py'],
+[764,347,'Save passages','M764 413H658','SQLite document ID + indexed text','The API returns the document. When you choose Create practice quiz, the backend loads that document by ID.','backend/app/services/documents.py'],
+[402,347,'Build quiz','M402 413H296','POST /api/v1/quizzes','The backend samples passages across pages, saves the answer key and sends questions without correct answers.','backend/app/services/pdf_study.py'],
+[40,347,'Answer quiz','M168 347V305H530V347','POST /api/v1/quizzes/{id}/submit','The browser sends answers keyed by question ID. The API scores the attempt, saves it and returns feedback.','backend/app/services/study.py']]
+const $=s=>document.querySelector(s),path=$('path'),dot=$('circle')
+let index=0,elapsed=0,playing=false,last=0,frame
+const boxes=steps.map(([x,y,name],i)=>{
+ const b=document.createElement('button')
+ b.setAttribute('aria-label',name)
+ b.style.left=x/10.6+'%';b.style.top=y/6.1+'%'
+ b.onclick=()=>select(i);$('figure').append(b)
+ return b
+})
+function position(){
+ const p=path.getPointAtLength(path.getTotalLength()*Math.min(1,elapsed/2500))
+ dot.setAttribute('cx',p.x);dot.setAttribute('cy',p.y)
+}
+function show(i){
+ index=(i+steps.length)%steps.length;elapsed=0
+ const [,,name,d,data,detail,file]=steps[index]
+ boxes.forEach((b,j)=>b.setAttribute('aria-pressed',String(index===j)))
+ path.setAttribute('d',d);position()
+ $('h2').textContent=(index+1)+' / 6 · '+name
+ $('code').textContent=data;$('article p').textContent=detail
+ const source=$('#source')
+ if(location.protocol==='file:')source.href='../../'+file
+ else source.removeAttribute('href')
+ source.textContent=file
+}
+function tick(now){
+ elapsed+=Math.min(100,now-last);last=now
+ if(elapsed>=4500)show(index+1)
+ position();frame=requestAnimationFrame(tick)
+}
+function toggle(){
+ playing=!playing;$('#play').textContent=playing?'Pause':'Play'
+ if(playing){last=performance.now();frame=requestAnimationFrame(tick)}
+ else cancelAnimationFrame(frame)
+}
+function select(i){if(playing)toggle();show(i)}
+$('#prev').onclick=()=>select(index-1);$('#next').onclick=()=>select(index+1);$('#play').onclick=toggle
+show(0)
+</script>
+</html>

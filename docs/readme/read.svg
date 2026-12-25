@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="340" height="198" viewBox="0 0 340 198" role="img" aria-label="Read — Explore each page">
+<rect width="340" height="198" rx="22" fill="#e5ebff"/>
+<g fill="#243e91" font-family="Segoe UI,Arial,sans-serif">
+<text x="23" y="40" font-family="Consolas,monospace" font-weight="bold" font-size="17">01 / PDF READER</text>
+<text x="21" y="114" font-family="Georgia,serif" font-size="55" font-weight="bold">Read</text>
+<text x="24" y="166" font-size="22">Explore each page</text>
+</g>
+<g fill="none" stroke="#243e91" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round">
+<path transform="translate(273 18) scale(.83)" d="M6 3H31L41 13V45H6Z M30 3V15H41 M14 24H32 M14 33H28"/>
+<path d="M281 160H311M300 149L311 160L300 171"/>
+</g></svg>

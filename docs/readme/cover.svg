@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="248" viewBox="0 0 1080 248" role="img" aria-labelledby="title">
+<title id="title">StudyNova AI — Read, recall and review</title>
+<defs>
+<linearGradient id="sky" x2="1" y2=".4"><stop stop-color="#0b142c"/><stop offset="1" stop-color="#312869"/></linearGradient>
+<pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#bcb6ff" opacity=".23"/></pattern>
+</defs>
+<rect width="1080" height="248" rx="26" fill="url(#sky)"/>
+<rect width="1080" height="248" rx="26" fill="url(#dots)"/>
+<g font-family="Segoe UI,Arial,sans-serif">
+<text x="49" y="52" fill="#80ebd7" font-size="17" font-weight="700" letter-spacing="4">STUDY WORKSPACE</text>
+<text x="44" y="148" font-weight="700" fill="#fafaff" font-size="91" letter-spacing="-4">StudyNova<tspan fill="#b6a6ff"> AI</tspan></text>
+<text x="49" y="205" font-family="Georgia,serif" font-size="32" font-style="italic" fill="#d3ddff">Read, recall and review.</text>
+</g>
+<g transform="translate(854 126) rotate(-17)" fill="none" stroke="#ada8ff">
+<ellipse rx="186" ry="77" opacity=".6"/><ellipse rx="137" ry="101" opacity=".35"/>
+<circle cx="-186" r="9" fill="#70f2d3"/><circle cx="124" cy="57" r="7" fill="#fff"/>
+</g>
+<g transform="translate(854 126)" stroke-linejoin="round">
+<path d="M-83 -46 Q-41 -50 0 -24 Q41 -50 83 -46 V57 Q41 52 0 77 Q-41 52 -83 57Z" fill="#9084ef"/>
+<path d="M-72 -58 Q-30 -55 0 -34 V61 Q-30 40 -72 39Z" fill="#fff"/>
+<path d="M72 -58 Q30 -55 0 -34 V61 Q30 40 72 39Z" fill="#d4d9ff"/>
+<path d="M-53 -25L-18 -14 M-53 -4 L-18 7 M53 -25 L18 -14 M53 -4 L18 7" stroke="#7666df" stroke-width="6" stroke-linecap="round"/>
+<path d="M0 -104 Q4 -77 28 -74 Q4 -70 0 -44 Q-4 -70 -28 -74 Q-4 -77 0 -104" fill="#84f4da"/>
+</g></svg>
